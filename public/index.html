@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>디지루틴 (DigiMind) - 은둔고립청년을 위한 루틴 & 아바타 진화 커뮤니티</title>
+  <!-- Google Fonts: NeoDunggeunmo (Pixel style) & Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DungGeunMo&family=Pretendard:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="logo-icon">👾</div>
+        <div class="logo-text">
+          <h1>디지루틴 <span>DigiMind</span></h1>
+          <p>은둔고립청년을 위한 작은 일상의 걸음 & 아바타 쉼터</p>
+        </div>
+      </div>
+      <nav class="nav-tabs">
+        <button id="tab-routine-btn" class="tab-btn active" onclick="switchTab('routine')">
+          <span class="icon">🎮</span> 하루 루틴 & 아바타 진화
+        </button>
+        <button id="tab-community-btn" class="tab-btn" onclick="switchTab('community')">
+          <span class="icon">💬</span> 온기 커뮤니티
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- ================= TAB 1: ROUTINE & EVOLUTION ================= -->
+      <section id="routine-tab" class="tab-content active">
+        <div class="grid-layout">
+          
+          <!-- Digivice Avatar Card -->
+          <div class="digivice-card">
+            <div class="digivice-header">
+              <span class="screen-title">DIGIVICE STATUS</span>
+              <div class="partner-selector">
+                <label for="partner-select">파트너:</label>
+                <select id="partner-select" onchange="changePartnerLine(this.value)">
+                  <option value="agumon_line">🔥 아구몬 라인 (불꽃 드래곤)</option>
+                  <option value="gabumon_line">🐺 파피몬 라인 (은빛 늑대)</option>
+                  <option value="gatomon_line">🐱 가트몬 라인 (빛의 아기묘)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Screen Area -->
+            <div class="digivice-screen">
+              <div class="screen-glare"></div>
+              
+              <!-- Avatar Display -->
+              <div class="avatar-display">
+                <div id="avatar-graphic" class="avatar-graphic-box stage-1">
+                  <!-- Rendered Avatar Graphic -->
+                </div>
+                <div class="avatar-info">
+                  <span id="avatar-stage-badge" class="stage-badge">유년기 I</span>
+                  <h2 id="avatar-name" class="avatar-name">코로몬</h2>
+                  <p id="avatar-quote" class="avatar-quote">"오늘도 기지개 한 번으로 시원한 아침을 시작해봐!"</p>
+                </div>
+              </div>
+
+              <!-- Exp Progress Gauge -->
+              <div class="exp-container">
+                <div class="exp-label">
+                  <span>✨ 성취감 게이지</span>
+                  <span id="exp-text">20 / 100 EXP</span>
+                </div>
+                <div class="exp-bar-bg">
+                  <div id="exp-bar-fill" class="exp-bar-fill" style="width: 20%;">
+                    <div class="exp-glow"></div>
+                  </div>
+                </div>
+                <p class="exp-hint">퀘스트를 완수하여 게이지가 100%가 되면 디지몬이 멋지게 진화합니다!</p>
+              </div>
+            </div>
+
+            <div class="digivice-controls">
+              <button class="btn-reset-routine" onclick="resetDailyRoutine()">🔄 오늘 루틴 다시 시작</button>
+            </div>
+          </div>
+
+          <!-- Quests List Card -->
+          <div class="quests-card">
+            <div class="card-title">
+              <h2>🌱 오늘의 건강한 루틴 (퀘스트)</h2>
+              <span class="sub-desc">완수할 수 있는 작은 일상부터 하나씩 체크해보세요.</span>
+            </div>
+
+            <div id="quests-list" class="quests-list">
+              <!-- Dynamically populated quest items -->
+            </div>
+
+            <!-- Custom Quest Creator -->
+            <div class="add-quest-box">
+              <h3>➕ 나만의 작은 퀘스트 추가하기</h3>
+              <div class="input-group">
+                <input type="text" id="custom-quest-input" placeholder="예: 창문 열고 바람 쐬기, 따뜻한 물 한 잔 마시기..." />
+                <select id="custom-quest-exp">
+                  <option value="15">+15 EXP</option>
+                  <option value="20" selected>+20 EXP</option>
+                  <option value="25">+25 EXP</option>
+                </select>
+                <button class="btn-add-quest" onclick="addCustomQuest()">추가</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: COMMUNITY ================= -->
+      <section id="community-tab" class="tab-content">
+        <div class="community-layout">
+          
+          <!-- Community Header & Stats -->
+          <div class="community-banner">
+            <div class="banner-text">
+              <h2>🌿 마음을 나누는 온기 쉼터</h2>
+              <p>평가나 부담이 전혀 없는 공간입니다. 아주 작은 성취도, 오늘의 소소한 느낌도 편하게 나누어 주세요.</p>
+            </div>
+            <button class="btn-open-post-modal" onclick="openPostModal()">✏️ 오늘 나의 작은 걸음 나누기</button>
+          </div>
+
+          <!-- Posts Feed -->
+          <div id="posts-feed" class="posts-feed">
+            <!-- Dynamically loaded community posts -->
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>© 2026 DigiMind. 은둔고립청년의 더 따뜻한 내일을 응원합니다. | Render & GitHub 호스팅 지원</p>
+    </footer>
+
+    <!-- ================= EVOLUTION CELEBRATION MODAL ================= -->
+    <div id="evolution-modal" class="modal-overlay hidden">
+      <div class="evolution-card">
+        <div class="flash-effect"></div>
+        <div class="evo-header">
+          <span class="evo-badge">EVOLUTION COMPLETE!</span>
+          <h1>디지몬 진화 축하!</h1>
+        </div>
+        <div class="evo-comparison">
+          <div class="evo-from">
+            <div id="evo-from-img" class="evo-img"></div>
+            <span id="evo-from-name" class="evo-name">이전 단계</span>
+          </div>
+          <div class="evo-arrow">⚡ ➔ ⚡</div>
+          <div class="evo-to">
+            <div id="evo-to-img" class="evo-img glow"></div>
+            <span id="evo-to-name" class="evo-name">새 진화 단계</span>
+          </div>
+        </div>
+        <div class="evo-message">
+          <p id="evo-dialog">"당신의 꾸준한 노력이 성취감 게이지를 가득 채웠습니다! 새로운 모습으로 당신의 도전을 응원합니다."</p>
+        </div>
+        <button class="btn-close-evo" onclick="closeEvolutionModal()">멋져요! 확인</button>
+      </div>
+    </div>
+
+    <!-- ================= NEW POST MODAL ================= -->
+    <div id="post-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>💬 이야기 작성하기</h3>
+          <button class="btn-close-modal" onclick="closePostModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="post-author-input">닉네임 / 아바타</label>
+            <div class="author-preset-row">
+              <input type="text" id="post-author-input" placeholder="익명의 용기있는 디지몬" value="용기있는 아구몬" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="post-content-input">오늘 나누고 싶은 이야기나 소소한 성취</label>
+            <textarea id="post-content-input" rows="4" placeholder="예: 오늘 기지개를 켜고 햇살을 보았어요. 작지만 뿌듯하네요!"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" onclick="closePostModal()">취소</button>
+          <button class="btn-submit" onclick="submitPost()">등록하기</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
