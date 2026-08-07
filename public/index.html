@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>디지루틴 (DigiMind) - 은둔고립청년을 위한 루틴 & 아바타 진화 커뮤니티</title>
-  <!-- Google Fonts: NeoDunggeunmo (Pixel style) & Pretendard -->
+  <title>디지루틴 2.0 (DigiMind) - 은둔고립청년을 위한 루틴 & 2인 미니게임 커뮤니티</title>
+  <!-- Google Fonts: NeoDunggeunmo & Pretendard -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DungGeunMo&family=Pretendard:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -13,30 +13,114 @@
 <body>
   <div id="app" class="app-container">
     
-    <!-- Top Navigation Header -->
+    <!-- Top Header -->
     <header class="app-header">
       <div class="header-brand">
         <div class="logo-icon">👾</div>
         <div class="logo-text">
-          <h1>디지루틴 <span>DigiMind</span></h1>
-          <p>은둔고립청년을 위한 작은 일상의 걸음 & 아바타 쉼터</p>
+          <h1>디지루틴 <span>DigiMind 2.0</span></h1>
+          <p>은둔고립청년의 작은 일상 & 2인 대결 쉼터</p>
         </div>
       </div>
+
+      <!-- Current User Badge -->
+      <div id="user-status-bar" class="user-status-bar">
+        <span id="logged-user-text">👤 게스트 모드</span>
+        <button id="btn-auth-action" class="btn-sm-auth" onclick="switchTab('auth')">로그인</button>
+      </div>
+
+      <!-- Navigation Tabs (4 Pages) -->
       <nav class="nav-tabs">
-        <button id="tab-routine-btn" class="tab-btn active" onclick="switchTab('routine')">
-          <span class="icon">🎮</span> 하루 루틴 & 아바타 진화
+        <button id="tab-auth-btn" class="tab-btn active" onclick="switchTab('auth')">
+          <span class="icon">🔑</span> 1. 로그인/동료들
+        </button>
+        <button id="tab-routine-btn" class="tab-btn" onclick="switchTab('routine')">
+          <span class="icon">🎮</span> 2. 나의 디지몬 & 레벨 퀘스트
         </button>
         <button id="tab-community-btn" class="tab-btn" onclick="switchTab('community')">
-          <span class="icon">💬</span> 온기 커뮤니티
+          <span class="icon">💬</span> 3. 온기 커뮤니티
+        </button>
+        <button id="tab-game-btn" class="tab-btn" onclick="switchTab('game')">
+          <span class="icon">⚔️</span> 4. 2인 미니게임 & 대결
         </button>
       </nav>
     </header>
 
-    <!-- Main Content Area -->
+    <!-- Main Pages Container -->
     <main class="main-content">
 
-      <!-- ================= TAB 1: ROUTINE & EVOLUTION ================= -->
-      <section id="routine-tab" class="tab-content active">
+      <!-- ================= PAGE 1: AUTH & PEERS PROFILE ================= -->
+      <section id="auth-tab" class="tab-content active">
+        <div class="grid-2col">
+          
+          <!-- Auth Form Card (Login / Register) -->
+          <div class="card auth-card">
+            <div class="auth-toggle-buttons">
+              <button id="btn-show-login" class="btn-toggle-auth active" onclick="toggleAuthMode('login')">로그인</button>
+              <button id="btn-show-register" class="btn-toggle-auth" onclick="toggleAuthMode('register')">회원가입</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="auth-form">
+              <h2>🔑 동료 쉼터 로그인</h2>
+              <p class="sub">접속하여 내 디지몬의 성장을 기록하고 동료들과 소통해 보세요.</p>
+              <div class="form-group">
+                <label>아이디</label>
+                <input type="text" id="login-username" placeholder="예: demo" required />
+              </div>
+              <div class="form-group">
+                <label>비밀번호</label>
+                <input type="password" id="login-password" placeholder="비밀번호 입력" required />
+              </div>
+              <button type="submit" class="btn-submit-auth">로그인하기</button>
+              <p class="quick-demo-hint">💡 체험용 계정: 아이디 <code>demo</code> / 비밀번호 <code>123</code></p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" onsubmit="handleRegister(event)" class="auth-form hidden">
+              <h2>🌱 새 동료 회원가입</h2>
+              <p class="sub">자신만의 디지몬 파트너를 선택하여 작은 걸음을 시작하세요.</p>
+              <div class="form-group">
+                <label>아이디</label>
+                <input type="text" id="reg-username" placeholder="영문/숫자 아이디" required />
+              </div>
+              <div class="form-group">
+                <label>비밀번호</label>
+                <input type="password" id="reg-password" placeholder="비밀번호 입력" required />
+              </div>
+              <div class="form-group">
+                <label>닉네임 (프로필 및 커뮤니티에 표시)</label>
+                <input type="text" id="reg-nickname" placeholder="예: 용기있는 코로몬" required />
+              </div>
+              <div class="form-group">
+                <label>디지몬 파트너 선택</label>
+                <select id="reg-partner">
+                  <option value="agumon_line">🔥 아구몬 라인 (불꽃 드래곤)</option>
+                  <option value="gabumon_line">🐺 파피몬 라인 (은빛 늑대)</option>
+                  <option value="gatomon_line">🐱 가트몬 라인 (빛의 아기묘)</option>
+                  <option value="pengmon_line">🐧 펭몬 라인 (따뜻한 얼음 친구)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-submit-auth green">회원가입 완료</button>
+            </form>
+          </div>
+
+          <!-- Peers Profile List Card -->
+          <div class="card peers-card">
+            <div class="card-header">
+              <h2>🤝 접속 중인 은둔 동료들의 디지몬 프로필</h2>
+              <span class="sub">서로의 성장 게이지와 디지몬 아바타 상태를 구경하며 응원해 보세요!</span>
+            </div>
+            <div id="peers-list" class="peers-grid">
+              <!-- Dynamically rendered peer profile cards -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= PAGE 2: MY DIGIMON & LEVEL-BASED QUESTS ================= -->
+      <section id="routine-tab" class="tab-content">
         <div class="grid-layout">
           
           <!-- Digivice Avatar Card -->
@@ -46,9 +130,10 @@
               <div class="partner-selector">
                 <label for="partner-select">파트너:</label>
                 <select id="partner-select" onchange="changePartnerLine(this.value)">
-                  <option value="agumon_line">🔥 아구몬 라인 (불꽃 드래곤)</option>
-                  <option value="gabumon_line">🐺 파피몬 라인 (은빛 늑대)</option>
-                  <option value="gatomon_line">🐱 가트몬 라인 (빛의 아기묘)</option>
+                  <option value="agumon_line">🔥 아구몬 라인</option>
+                  <option value="gabumon_line">🐺 파피몬 라인</option>
+                  <option value="gatomon_line">🐱 가트몬 라인</option>
+                  <option value="pengmon_line">🐧 펭몬 라인</option>
                 </select>
               </div>
             </div>
@@ -72,28 +157,28 @@
               <!-- Exp Progress Gauge -->
               <div class="exp-container">
                 <div class="exp-label">
-                  <span>✨ 성취감 게이지</span>
-                  <span id="exp-text">20 / 100 EXP</span>
+                  <span>✨ 성취감 게이지 (레벨업 시 퀘스트 업그레이드)</span>
+                  <span id="exp-text">0 / 100 EXP</span>
                 </div>
                 <div class="exp-bar-bg">
-                  <div id="exp-bar-fill" class="exp-bar-fill" style="width: 20%;">
+                  <div id="exp-bar-fill" class="exp-bar-fill" style="width: 0%;">
                     <div class="exp-glow"></div>
                   </div>
                 </div>
-                <p class="exp-hint">퀘스트를 완수하여 게이지가 100%가 되면 디지몬이 멋지게 진화합니다!</p>
+                <p class="exp-hint">게이지가 100%가 되면 디지몬이 진화하고 퀘스트가 더 멋지게 업그레이드됩니다!</p>
               </div>
             </div>
 
-            <div class="digivice-controls">
-              <button class="btn-reset-routine" onclick="resetDailyRoutine()">🔄 오늘 루틴 다시 시작</button>
-            </div>
           </div>
 
-          <!-- Quests List Card -->
+          <!-- Quests Card -->
           <div class="quests-card">
             <div class="card-title">
-              <h2>🌱 오늘의 건강한 루틴 (퀘스트)</h2>
-              <span class="sub-desc">완수할 수 있는 작은 일상부터 하나씩 체크해보세요.</span>
+              <div class="quest-level-header">
+                <h2>🌱 오늘의 루틴 퀘스트</h2>
+                <span id="current-quest-level-badge" class="level-step-badge">1단계 퀘스트</span>
+              </div>
+              <span class="sub-desc">레벨이 올라갈수록 더 알차고 성취감 있는 도전 과제로 업그레이드됩니다!</span>
             </div>
 
             <div id="quests-list" class="quests-list">
@@ -102,9 +187,9 @@
 
             <!-- Custom Quest Creator -->
             <div class="add-quest-box">
-              <h3>➕ 나만의 작은 퀘스트 추가하기</h3>
+              <h3>➕ 나만의 커스텀 퀘스트 직접 추가하기</h3>
               <div class="input-group">
-                <input type="text" id="custom-quest-input" placeholder="예: 창문 열고 바람 쐬기, 따뜻한 물 한 잔 마시기..." />
+                <input type="text" id="custom-quest-input" placeholder="예: 창문 열고 하늘 구경하기, 따뜻한 물 한 잔 마시기..." />
                 <select id="custom-quest-exp">
                   <option value="15">+15 EXP</option>
                   <option value="20" selected>+20 EXP</option>
@@ -118,11 +203,9 @@
         </div>
       </section>
 
-      <!-- ================= TAB 2: COMMUNITY ================= -->
+      <!-- ================= PAGE 3: COMMUNITY ================= -->
       <section id="community-tab" class="tab-content">
         <div class="community-layout">
-          
-          <!-- Community Header & Stats -->
           <div class="community-banner">
             <div class="banner-text">
               <h2>🌿 마음을 나누는 온기 쉼터</h2>
@@ -131,9 +214,86 @@
             <button class="btn-open-post-modal" onclick="openPostModal()">✏️ 오늘 나의 작은 걸음 나누기</button>
           </div>
 
-          <!-- Posts Feed -->
           <div id="posts-feed" class="posts-feed">
             <!-- Dynamically loaded community posts -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 4: 2P MINIGAME & TETRIS BATTLE ================= -->
+      <section id="game-tab" class="tab-content">
+        <div class="game-container">
+          <div class="game-header">
+            <h2>⚔️ 디지몬 아바타 2인용 대결 & 미니게임 쉼터</h2>
+            <p>친구나 동료와 함께 2인용 테트리스 대결 및 디지몬 픽셀 아케이드 배틀을 즐겨보세요!</p>
+            <div class="game-selector-row">
+              <button id="btn-game-tetris" class="btn-game-mode active" onclick="switchGameMode('tetris')">🧩 2인용 테트리스 대결</button>
+              <button id="btn-game-battle" class="btn-game-mode" onclick="switchGameMode('battle')">⚔️ 2인 디지몬 픽셀 배틀</button>
+            </div>
+          </div>
+
+          <!-- GAME 1: 2-PLAYER TETRIS -->
+          <div id="game-mode-tetris" class="game-view">
+            <div class="tetris-arena-wrapper">
+              
+              <!-- Player 1 Canvas -->
+              <div class="tetris-player-box">
+                <h3 class="p1-title">🎮 1P (좌측: W/A/S/D 키)</h3>
+                <canvas id="tetris-p1" width="240" height="400"></canvas>
+                <div class="tetris-controls-info">조작: A(좌) D(우) S(다운) W(회전)</div>
+                <button class="btn-start-game" onclick="startTetrisGame()">게임 시작!</button>
+              </div>
+
+              <!-- Player 2 / AI Canvas -->
+              <div class="tetris-player-box">
+                <h3 class="p2-title">🎮 2P (우측: 방향키)</h3>
+                <canvas id="tetris-p2" width="240" height="400"></canvas>
+                <div class="tetris-controls-info">조작: ◄(좌) ►(우) ▼(다운) ▲(회전)</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- GAME 2: 2P DIGIMON BATTLE -->
+          <div id="game-mode-battle" class="game-view hidden">
+            <div class="battle-arena-card">
+              <div class="battle-stage">
+                <!-- Fighter 1 -->
+                <div class="fighter-box p1">
+                  <span class="fighter-tag">1P 전사</span>
+                  <div id="p1-fighter-sprite" class="sprite-box">🔥</div>
+                  <h4 id="p1-fighter-name">아구몬 (Lv.1)</h4>
+                  <div class="hp-bar-bg"><div id="p1-hp" class="hp-fill" style="width: 100%;"></div></div>
+                  <div class="skill-btns">
+                    <button class="btn-skill" onclick="playerAttack(1, 'normal')">⚔️ 일반 공격</button>
+                    <button class="btn-skill fire" onclick="playerAttack(1, 'special')">🔥 필살 불꽃발사</button>
+                  </div>
+                </div>
+
+                <div class="vs-badge">VS</div>
+
+                <!-- Fighter 2 -->
+                <div class="fighter-box p2">
+                  <span class="fighter-tag">2P 전사 (AI/동료)</span>
+                  <div id="p2-fighter-sprite" class="sprite-box">🐺</div>
+                  <h4 id="p2-fighter-name">파피몬 (Lv.1)</h4>
+                  <div class="hp-bar-bg"><div id="p2-hp" class="hp-fill" style="width: 100%;"></div></div>
+                  <div class="skill-btns">
+                    <button class="btn-skill" onclick="playerAttack(2, 'normal')">⚔️ 일반 공격</button>
+                    <button class="btn-skill ice" onclick="playerAttack(2, 'special')">❄️ 필살 푸른화염</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Battle Combat Log -->
+              <div class="combat-log-box">
+                <h4>📜 대결 전투 로그</h4>
+                <div id="combat-log" class="combat-log">
+                  <p>게임이 준비되었습니다! 스킬 버튼을 눌러 서로 신나게 대결해 보세요.</p>
+                </div>
+                <button class="btn-reset-battle" onclick="resetBattle()">🔄 대결 다시하기</button>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -143,16 +303,16 @@
 
     <!-- Footer -->
     <footer class="app-footer">
-      <p>© 2026 DigiMind. 은둔고립청년의 더 따뜻한 내일을 응원합니다. | Render & GitHub 호스팅 지원</p>
+      <p>© 2026 DigiMind 2.0. 은둔고립청년의 건강한 성장을 응원합니다. | Render & GitHub 호스팅 지원</p>
     </footer>
 
-    <!-- ================= EVOLUTION CELEBRATION MODAL ================= -->
+    <!-- EVOLUTION MODAL -->
     <div id="evolution-modal" class="modal-overlay hidden">
       <div class="evolution-card">
         <div class="flash-effect"></div>
         <div class="evo-header">
           <span class="evo-badge">EVOLUTION COMPLETE!</span>
-          <h1>디지몬 진화 축하!</h1>
+          <h1>디지몬 진화 & 퀘스트 업그레이드!</h1>
         </div>
         <div class="evo-comparison">
           <div class="evo-from">
@@ -166,29 +326,27 @@
           </div>
         </div>
         <div class="evo-message">
-          <p id="evo-dialog">"당신의 꾸준한 노력이 성취감 게이지를 가득 채웠습니다! 새로운 모습으로 당신의 도전을 응원합니다."</p>
+          <p id="evo-dialog">"꾸준한 노력으로 성취감 게이지 100%에 도달하셨습니다! 다음 레벨 단계 퀘스트가 새로 해금되었습니다."</p>
         </div>
         <button class="btn-close-evo" onclick="closeEvolutionModal()">멋져요! 확인</button>
       </div>
     </div>
 
-    <!-- ================= NEW POST MODAL ================= -->
+    <!-- POST MODAL -->
     <div id="post-modal" class="modal-overlay hidden">
       <div class="modal-card">
         <div class="modal-header">
-          <h3>💬 이야기 작성하기</h3>
+          <h3>💬 온기 이야기 작성하기</h3>
           <button class="btn-close-modal" onclick="closePostModal()">✕</button>
         </div>
         <div class="modal-body">
           <div class="form-group">
-            <label for="post-author-input">닉네임 / 아바타</label>
-            <div class="author-preset-row">
-              <input type="text" id="post-author-input" placeholder="익명의 용기있는 디지몬" value="용기있는 아구몬" />
-            </div>
+            <label>작성자 닉네임</label>
+            <input type="text" id="post-author-input" readonly value="용기있는 아구몬" />
           </div>
           <div class="form-group">
-            <label for="post-content-input">오늘 나누고 싶은 이야기나 소소한 성취</label>
-            <textarea id="post-content-input" rows="4" placeholder="예: 오늘 기지개를 켜고 햇살을 보았어요. 작지만 뿌듯하네요!"></textarea>
+            <label>오늘 나누고 싶은 이야기나 소소한 성취</label>
+            <textarea id="post-content-input" rows="4" placeholder="예: 2단계 퀘스트인 이불 개기를 완수했어요. 작지만 기분이 가벼워졌네요!"></textarea>
           </div>
         </div>
         <div class="modal-footer">

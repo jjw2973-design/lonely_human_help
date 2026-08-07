@@ -1,16 +1,10 @@
 {
   "routine": {
     "partnerId": "agumon_line",
-    "exp": 0,
+    "exp": 100,
     "maxExp": 100,
-    "stage": 2,
-    "completedQuests": [
-      "q2",
-      "q1",
-      "q3",
-      "q4",
-      "q5"
-    ],
+    "stage": 5,
+    "completedQuests": [],
     "customQuests": [
       {
         "id": "cq1",
@@ -18,7 +12,7 @@
         "exp": 15
       }
     ],
-    "lastResetDate": "2026-08-05"
+    "lastResetDate": "2026-08-06"
   },
   "posts": [
     {
@@ -55,6 +49,25 @@
         "hello": 5
       },
       "comments": []
+    }
+  ],
+  "users": [
+    {
+      "username": "demo",
+      "password": "123",
+      "nickname": "용기있는 코로몬",
+      "partnerId": "agumon_line",
+      "stage": 5,
+      "exp": 65,
+      "maxExp": 100,
+      "completedQuests": [],
+      "customQuests": [
+        {
+          "id": "cq1",
+          "title": "따뜻한 차 한 잔 마시며 창밖 풍경 구경하기",
+          "exp": 15
+        }
+      ]
     }
   ]
 }
