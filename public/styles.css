@@ -409,6 +409,26 @@ body {
   border-radius: 10px; transition: width 0.5s ease; position: relative;
 }
 .exp-hint { font-size: 0.75rem; color: var(--text-muted); text-align: center; }
+.btn-reset-exp {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.08);
+  color: #f8fafc;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-reset-exp:hover {
+  background: rgba(255,255,255,0.14);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+}
+.btn-reset-exp:active {
+  transform: translateY(0);
+}
 
 /* Quests Card */
 .quests-card {
@@ -483,7 +503,7 @@ body {
 .reactions-bar { display: flex; gap: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 12px; }
 .btn-react { background: rgba(15, 23, 42, 0.7); border: 1px solid var(--card-border); color: var(--text-muted); padding: 8px 14px; border-radius: 12px; cursor: pointer; }
 
-/* === PAGE 4: 2P MINIGAME & BATTLE === */
+/* === PAGE 4: 2P BATTLE GAME === */
 .game-container {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
@@ -497,68 +517,56 @@ body {
 .game-header h2 { font-size: 1.5rem; color: #fff; }
 .game-header p { font-size: 0.88rem; color: var(--text-muted); }
 
-.game-selector-row { display: flex; gap: 12px; margin-top: 14px; }
-.btn-game-mode {
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid var(--card-border);
-  color: var(--text-muted);
-  padding: 10px 20px;
-  border-radius: 12px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-game-mode.active {
-  background: linear-gradient(135deg, var(--accent-purple), #6d28d9);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.tetris-arena-wrapper {
+.battle-room-panel {
   display: flex;
-  justify-content: center;
-  gap: 40px;
   flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-.tetris-player-box {
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  background: rgba(15, 23, 42, 0.8);
-  border: 2px solid var(--card-border);
-  border-radius: 18px;
-  padding: 20px;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 14px;
 }
 
-.tetris-player-box h3 { font-size: 1.1rem; margin-bottom: 10px; }
-.p1-title { color: var(--accent-cyan); }
-.p2-title { color: var(--accent-rose); }
-
-canvas#tetris-p1, canvas#tetris-p2 {
-  background: #020617;
-  border: 2px solid #334155;
-  border-radius: 8px;
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+.battle-room-panel input {
+  flex: 1;
+  min-width: 180px;
+  background: rgba(2, 6, 23, 0.9);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  color: #fff;
+  padding: 10px 12px;
 }
 
-.tetris-controls-info { font-size: 0.8rem; color: var(--text-muted); margin-top: 10px; }
+.battle-room-status {
+  width: 100%;
+  color: var(--accent-amber);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
 .btn-start-game {
   background: linear-gradient(135deg, var(--accent-emerald), #059669);
   color: #0f172a;
   font-family: var(--font-pixel);
-  font-size: 1.1rem;
+  font-size: 1rem;
   border: none;
   border-radius: 10px;
-  padding: 10px 24px;
-  margin-top: 12px;
+  padding: 10px 16px;
   cursor: pointer;
 }
 
+.btn-start-game.secondary {
+  background: linear-gradient(135deg, #64748b, #475569);
+  color: #fff;
+}
+
+.btn-start-game.secondary:hover {
+  transform: translateY(-1px);
+}
+
 /* Digimon Battle Arena */
-.battle-arena-card { display: flex; flex-direction: column; gap: 24px; margin-top: 20px; }
+.battle-arena-card { display: flex; flex-direction: column; gap: 24px; }
 .battle-stage {
   display: flex;
   justify-content: space-around;
@@ -567,14 +575,17 @@ canvas#tetris-p1, canvas#tetris-p2 {
   border: 2px solid var(--card-border);
   border-radius: 20px;
   padding: 30px;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-.fighter-box { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.fighter-box { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 220px; }
 .fighter-tag { font-family: var(--font-pixel); font-size: 0.8rem; color: var(--accent-amber); }
 .sprite-box { font-size: 4rem; animation: floatAvatar 2s infinite ease-in-out; }
 .hp-bar-bg { width: 160px; height: 14px; background: #0f172a; border: 1px solid #334155; border-radius: 10px; overflow: hidden; }
 .hp-fill { height: 100%; background: var(--accent-emerald); transition: width 0.3s; }
-.skill-btns { display: flex; gap: 8px; margin-top: 6px; }
+.fighter-status { font-size: 0.8rem; color: var(--text-muted); }
+.skill-btns { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; justify-content: center; }
 .btn-skill { background: rgba(255, 255, 255, 0.1); border: 1px solid var(--card-border); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; }
 .btn-skill.fire { border-color: var(--accent-rose); color: var(--accent-rose); }
 .btn-skill.ice { border-color: var(--accent-cyan); color: var(--accent-cyan); }
@@ -582,7 +593,7 @@ canvas#tetris-p1, canvas#tetris-p2 {
 
 .combat-log-box { background: rgba(15, 23, 42, 0.6); border-radius: 14px; padding: 16px; }
 .combat-log-box h4 { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 8px; }
-.combat-log { height: 80px; overflow-y: auto; font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; }
+.combat-log { min-height: 80px; max-height: 140px; overflow-y: auto; font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; }
 .btn-reset-battle { background: rgba(255, 255, 255, 0.1); border: none; color: #fff; padding: 6px 14px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; margin-top: 10px; }
 
 /* MODALS */

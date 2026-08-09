@@ -137,7 +137,6 @@
                 </select>
               </div>
             </div>
-
             <!-- Screen Area -->
             <div class="digivice-screen">
               <div class="screen-glare"></div>
@@ -166,6 +165,7 @@
                   </div>
                 </div>
                 <p class="exp-hint">게이지가 100%가 되면 디지몬이 진화하고 퀘스트가 더 멋지게 업그레이드됩니다!</p>
+                <button id="reset-exp-btn" class="btn-reset-exp" type="button" onclick="resetExpGauge()">성취감 게이지 초기화</button>
               </div>
             </div>
 
@@ -220,82 +220,61 @@
         </div>
       </section>
 
-      <!-- ================= PAGE 4: 2P MINIGAME & TETRIS BATTLE ================= -->
+      <!-- ================= PAGE 4: 2P BATTLE GAME ================= -->
       <section id="game-tab" class="tab-content">
         <div class="game-container">
           <div class="game-header">
-            <h2>⚔️ 디지몬 아바타 2인용 대결 & 미니게임 쉼터</h2>
-            <p>친구나 동료와 함께 2인용 테트리스 대결 및 디지몬 픽셀 아케이드 배틀을 즐겨보세요!</p>
-            <div class="game-selector-row">
-              <button id="btn-game-tetris" class="btn-game-mode active" onclick="switchGameMode('tetris')">🧩 2인용 테트리스 대결</button>
-              <button id="btn-game-battle" class="btn-game-mode" onclick="switchGameMode('battle')">⚔️ 2인 디지몬 픽셀 배틀</button>
-            </div>
+            <h2>⚔️ 2인용 디지몬 대결</h2>
+            <p>서로 다른 두 컴퓨터의 두 유저가 같은 방 코드를 입력하면 실시간으로 싸울 수 있습니다.</p>
           </div>
 
-          <!-- GAME 1: 2-PLAYER TETRIS -->
-          <div id="game-mode-tetris" class="game-view">
-            <div class="tetris-arena-wrapper">
-              
-              <!-- Player 1 Canvas -->
-              <div class="tetris-player-box">
-                <h3 class="p1-title">🎮 1P (좌측: W/A/S/D 키)</h3>
-                <canvas id="tetris-p1" width="240" height="400"></canvas>
-                <div class="tetris-controls-info">조작: A(좌) D(우) S(다운) W(회전)</div>
-                <button class="btn-start-game" onclick="startTetrisGame()">게임 시작!</button>
-              </div>
-
-              <!-- Player 2 / AI Canvas -->
-              <div class="tetris-player-box">
-                <h3 class="p2-title">🎮 2P (우측: 방향키)</h3>
-                <canvas id="tetris-p2" width="240" height="400"></canvas>
-                <div class="tetris-controls-info">조작: ◄(좌) ►(우) ▼(다운) ▲(회전)</div>
-              </div>
-
-            </div>
+          <div class="battle-room-panel">
+            <input id="battle-room-code" type="text" maxlength="6" placeholder="방 코드 입력" />
+            <button class="btn-start-game" type="button" onclick="createBattleRoom()">방 만들기</button>
+            <button class="btn-start-game" type="button" onclick="joinBattleRoom()">방 들어가기</button>
+            <button class="btn-start-game secondary" type="button" onclick="startAIBattle()">🤖 AI와 연습</button>
+            <button class="btn-start-game secondary" type="button" onclick="switchToOnlineBattle()">🌐 온라인 대전</button>
+            <button class="btn-start-game secondary" type="button" onclick="leaveBattleRoom()">방 나가기</button>
+            <div id="battle-room-status" class="battle-room-status">대기 중</div>
           </div>
 
-          <!-- GAME 2: 2P DIGIMON BATTLE -->
-          <div id="game-mode-battle" class="game-view hidden">
-            <div class="battle-arena-card">
-              <div class="battle-stage">
-                <!-- Fighter 1 -->
-                <div class="fighter-box p1">
-                  <span class="fighter-tag">1P 전사</span>
-                  <div id="p1-fighter-sprite" class="sprite-box">🔥</div>
-                  <h4 id="p1-fighter-name">아구몬 (Lv.1)</h4>
-                  <div class="hp-bar-bg"><div id="p1-hp" class="hp-fill" style="width: 100%;"></div></div>
-                  <div class="skill-btns">
-                    <button class="btn-skill" onclick="playerAttack(1, 'normal')">⚔️ 일반 공격</button>
-                    <button class="btn-skill fire" onclick="playerAttack(1, 'special')">🔥 필살 불꽃발사</button>
-                  </div>
-                </div>
-
-                <div class="vs-badge">VS</div>
-
-                <!-- Fighter 2 -->
-                <div class="fighter-box p2">
-                  <span class="fighter-tag">2P 전사 (AI/동료)</span>
-                  <div id="p2-fighter-sprite" class="sprite-box">🐺</div>
-                  <h4 id="p2-fighter-name">파피몬 (Lv.1)</h4>
-                  <div class="hp-bar-bg"><div id="p2-hp" class="hp-fill" style="width: 100%;"></div></div>
-                  <div class="skill-btns">
-                    <button class="btn-skill" onclick="playerAttack(2, 'normal')">⚔️ 일반 공격</button>
-                    <button class="btn-skill ice" onclick="playerAttack(2, 'special')">❄️ 필살 푸른화염</button>
-                  </div>
+          <div class="battle-arena-card">
+            <div class="battle-stage">
+              <div class="fighter-box p1">
+                <span class="fighter-tag">플레이어 1</span>
+                <div id="p1-fighter-sprite" class="sprite-box">🔥</div>
+                <h4 id="p1-fighter-name">대기 중</h4>
+                <div class="hp-bar-bg"><div id="p1-hp" class="hp-fill" style="width: 100%;"></div></div>
+                <div id="p1-status" class="fighter-status">준비 중</div>
+                <div class="skill-btns">
+                  <button class="btn-skill" onclick="handleBattleAttack('normal')">⚔️ 일반 공격</button>
+                  <button class="btn-skill fire" onclick="handleBattleAttack('special')">🔥 필살 공격</button>
                 </div>
               </div>
 
-              <!-- Battle Combat Log -->
-              <div class="combat-log-box">
-                <h4>📜 대결 전투 로그</h4>
-                <div id="combat-log" class="combat-log">
-                  <p>게임이 준비되었습니다! 스킬 버튼을 눌러 서로 신나게 대결해 보세요.</p>
+              <div class="vs-badge">VS</div>
+
+              <div class="fighter-box p2">
+                <span class="fighter-tag">플레이어 2</span>
+                <div id="p2-fighter-sprite" class="sprite-box">🐺</div>
+                <h4 id="p2-fighter-name">대기 중</h4>
+                <div class="hp-bar-bg"><div id="p2-hp" class="hp-fill" style="width: 100%;"></div></div>
+                <div id="p2-status" class="fighter-status">준비 중</div>
+                <div class="skill-btns">
+                  <button class="btn-skill" onclick="handleBattleAttack('normal')">⚔️ 일반 공격</button>
+                  <button class="btn-skill ice" onclick="handleBattleAttack('special')">❄️ 필살 공격</button>
                 </div>
-                <button class="btn-reset-battle" onclick="resetBattle()">🔄 대결 다시하기</button>
               </div>
             </div>
-          </div>
 
+            <div class="combat-log-box">
+              <h4>📜 대결 전투 로그</h4>
+              <div id="combat-log" class="combat-log">
+                <p>방을 만든 뒤 다른 컴퓨터의 유저가 참가하면 바로 대결이 시작됩니다.</p>
+              </div>
+              <button class="btn-reset-battle" onclick="resetBattle()">🔄 대결 다시하기</button>
+            </div>
+          </div>
         </div>
       </section>
 

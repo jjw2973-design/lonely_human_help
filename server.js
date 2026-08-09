@@ -6,6 +6,7 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DATA_FILE = path.join(__dirname, 'data', 'store.json');
+const BATTLE_ROOMS = {};
 
 app.use(cors());
 app.use(express.json());
@@ -14,31 +15,25 @@ app.use(express.static(path.join(__dirname, 'public')));
 // === LEVEL-BASED QUEST TEMPLATES (레벨 단계별 업그레이드 퀘스트) === //
 const LEVEL_QUESTS = {
   1: [
-    { id: "l1_q1", title: "🚶‍♂️ 2분 산책 하기", exp: 20 },
-    { id: "l1_q2", title: "🙆‍♂️ 아침에 일어나서 기지개 켜기", exp: 15 },
-    { id: "l1_q3", title: "📱 스마트폰 5분간 안 보기", exp: 15 },
-    { id: "l1_q4", title: "🍚 집밥 맛있게 먹기", exp: 20 },
-    { id: "l1_q5", title: "🗣️ 가족들에게 안부 말 한마디 하기", exp: 25 },
-    { id: "l1_q6", title: "✨ 오늘 하루 잘했다고 스스로에게 칭찬하기", exp: 15 },
-    { id: "l1_q7", title: "🧹 방 책상 정리하기", exp: 20 }
+    { id: "l1_q1", title: "�‍♂️ 아침에 일어나서 기지개 켜기", exp: 15 },
+    { id: "l1_q2", title: "🧼 세수하고 얼굴에 물 한 번 튀기기", exp: 15 },
+    { id: "l1_q3", title: "📱 스마트폰 5분간 내려놓기", exp: 15 },
+    { id: "l1_q4", title: "☕ 간단히 따뜻한 물 한 잔 마시기", exp: 15 },
+    { id: "l1_q5", title: "📝 오늘 하루에 감사한 일 하나 적어보기", exp: 15 }
   ],
   2: [
-    { id: "l2_q1", title: "🚶‍♂️ 10분 동안 햇살 받으며 산책하기", exp: 25 },
-    { id: "l2_q2", title: "🛌 아침에 일어나서 이불 깔끔하게 개기", exp: 20 },
-    { id: "l2_q3", title: "📱 스마트폰 15분간 두고 거실 나가기", exp: 20 },
-    { id: "l2_q4", title: "😊 거울을 보고 자신에게 한번 크게 웃어보기", exp: 20 },
-    { id: "l2_q5", title: "🍵 가족이나 나 자신에게 따뜻한 차 한 잔 대접하기", exp: 25 },
-    { id: "l2_q6", title: "📝 오늘 내가 감사했던 한 가지 적어보기", exp: 20 },
-    { id: "l2_q7", title: "🧹 방 바닥 청소기 밀기 또는 닦기", exp: 25 }
+    { id: "l2_q1", title: "🛌 아침에 일어나서 이불을 깔끔하게 개기", exp: 20 },
+    { id: "l2_q2", title: "🚶‍♂️ 10분 동안 가볍게 산책하기", exp: 20 },
+    { id: "l2_q3", title: "🍽️ 식사 전에 손을 깨끗이 씻고 식사하기", exp: 20 },
+    { id: "l2_q4", title: "💬 가족이나 친구에게 짧게 안부 메시지 보내기", exp: 20 },
+    { id: "l2_q5", title: "🧹 책상 위 작은 정리 정돈하기", exp: 20 }
   ],
   3: [
-    { id: "l3_q1", title: "🚶‍♂️ 30분 야외 산책 또는 가벼운 러닝하기", exp: 35 },
-    { id: "l3_q2", title: "🧘‍♂️ 아침에 일어나서 5분간 전신 스트레칭하기", exp: 30 },
-    { id: "l3_q3", title: "📱 스마트폰 30분간 멀리하고 독서나 음악 감상하기", exp: 30 },
-    { id: "l3_q4", title: "💬 가족이나 친구와 5분 동안 깊은 대화 나누기", exp: 35 },
-    { id: "l3_q5", title: "🥗 직접 가벼운 요리나 집밥 차려먹기", exp: 30 },
-    { id: "l3_q6", title: "🌟 나만의 버킷리스트와 내일의 작은 계획 작성하기", exp: 30 },
-    { id: "l3_q7", title: "🧹 방 전체 창문 열고 대청소 및 환기하기", exp: 35 }
+    { id: "l3_q1", title: "🧘‍♂️ 아침에 5분간 스트레칭하기", exp: 25 },
+    { id: "l3_q2", title: "📚 15분간 책 읽기 또는 차분한 시간 갖기", exp: 25 },
+    { id: "l3_q3", title: "🌱 오늘 하루 목표를 3가지 적어보기", exp: 25 },
+    { id: "l3_q4", title: "🍽️ 건강한 재료로 간단한 한 끼 준비하기", exp: 25 },
+    { id: "l3_q5", title: "🧼 방 한 구석을 집중적으로 정리하고 환기하기", exp: 25 }
   ]
 };
 
@@ -273,7 +268,33 @@ app.post('/api/routine/toggle', (req, res) => {
   });
 });
 
-// 6. 커스텀 퀘스트 추가
+// 6. 성취감 게이지 초기화
+app.post('/api/routine/reset', (req, res) => {
+  const { username } = req.body;
+  const store = readStore();
+  const user = store.users.find(u => u.username === username);
+
+  if (!user) {
+    return res.status(404).json({ success: false, message: '유저를 찾을 수 없습니다.' });
+  }
+
+  user.stage = 1;
+  user.exp = 0;
+  user.completedQuests = [];
+  writeStore(store);
+
+  const currentLevelKey = Math.min(3, user.stage);
+  const levelQuests = LEVEL_QUESTS[currentLevelKey] || LEVEL_QUESTS[1];
+
+  res.json({
+    success: true,
+    user,
+    levelQuests,
+    currentLevelKey
+  });
+});
+
+// 7. 커스텀 퀘스트 추가
 app.post('/api/routine/add-quest', (req, res) => {
   const { username, title, exp } = req.body;
   const store = readStore();
@@ -365,6 +386,125 @@ app.post('/api/posts/:id/comment', (req, res) => {
     return res.json({ success: true, post, posts: store.posts });
   }
   res.status(400).json({ success: false });
+});
+
+// Two-Player Battle Multiplayer Endpoints
+function generateRoomId() {
+  return Math.random().toString(36).substring(2, 8).toUpperCase();
+}
+
+app.post('/api/battle/room', (req, res) => {
+  const roomId = generateRoomId();
+  BATTLE_ROOMS[roomId] = {
+    id: roomId,
+    players: {},
+    status: 'waiting',
+    currentTurn: 1,
+    round: 1,
+    log: ['대결 방이 생성되었습니다. 두 플레이어가 참가하면 바로 시작됩니다.'],
+    createdAt: new Date().toISOString()
+  };
+
+  return res.json({ success: true, roomId });
+});
+
+app.post('/api/battle/join', (req, res) => {
+  const { roomId, clientId, username } = req.body;
+  const room = BATTLE_ROOMS[roomId];
+
+  if (!room) {
+    return res.status(404).json({ success: false, message: '존재하지 않는 방입니다.' });
+  }
+
+  if (room.players[1] && room.players[2]) {
+    return res.status(400).json({ success: false, message: '이 방은 이미 가득 찼습니다.' });
+  }
+
+  const playerSlot = room.players[1] ? 2 : 1;
+  room.players[playerSlot] = {
+    clientId,
+    username: username || `플레이어 ${playerSlot}`,
+    slot: playerSlot,
+    hp: 100,
+    joinedAt: new Date().toISOString()
+  };
+
+  if (room.players[1] && room.players[2]) {
+    room.status = 'playing';
+    room.log.push('양쪽 플레이어가 모두 들어와 대결이 시작되었습니다.');
+  } else {
+    room.log.push(`${username || `플레이어 ${playerSlot}`}님이 방에 들어왔습니다.`);
+  }
+
+  return res.json({ success: true, roomId, playerSlot, room });
+});
+
+app.post('/api/battle/attack', (req, res) => {
+  const { roomId, clientId, playerSlot, action } = req.body;
+  const room = BATTLE_ROOMS[roomId];
+
+  if (!room) {
+    return res.status(404).json({ success: false, message: '존재하지 않는 방입니다.' });
+  }
+
+  const attacker = room.players[playerSlot];
+  if (!attacker || attacker.clientId !== clientId) {
+    return res.status(403).json({ success: false, message: '당신의 턴이 아니거나 권한이 없습니다.' });
+  }
+
+  if (room.status !== 'playing') {
+    return res.status(400).json({ success: false, message: '대결이 아직 시작되지 않았습니다.' });
+  }
+
+  if (room.currentTurn !== playerSlot) {
+    return res.status(400).json({ success: false, message: '상대방 차례입니다.' });
+  }
+
+  const defenderSlot = playerSlot === 1 ? 2 : 1;
+  const defender = room.players[defenderSlot];
+  const damage = action === 'special' ? 24 : 12;
+  defender.hp = Math.max(0, defender.hp - damage);
+
+  const actionName = action === 'special' ? '필살 공격' : '일반 공격';
+  room.log.push(`${attacker.username}의 ${actionName}으로 ${defender.username}에게 ${damage} 데미지를 입혔습니다.`);
+  room.currentTurn = defenderSlot;
+  room.round += 1;
+
+  if (defender.hp <= 0) {
+    room.status = 'finished';
+    room.winner = playerSlot;
+    room.log.push(`${attacker.username}의 승리!`);
+  }
+
+  return res.json({ success: true, room });
+});
+
+app.post('/api/battle/reset', (req, res) => {
+  const { roomId } = req.body;
+  const room = BATTLE_ROOMS[roomId];
+
+  if (!room) {
+    return res.status(404).json({ success: false, message: '존재하지 않는 방입니다.' });
+  }
+
+  Object.values(room.players).forEach(player => {
+    player.hp = 100;
+  });
+  room.status = 'playing';
+  room.currentTurn = 1;
+  room.round = 1;
+  room.winner = null;
+  room.log = ['대결이 다시 시작되었습니다.'];
+
+  return res.json({ success: true, room });
+});
+
+app.get('/api/battle/state/:roomId', (req, res) => {
+  const room = BATTLE_ROOMS[req.params.roomId];
+  if (!room) {
+    return res.status(404).json({ success: false, message: '존재하지 않는 방입니다.' });
+  }
+  return res.json({ success: true, room });
 });
 
 // SPA Fallback

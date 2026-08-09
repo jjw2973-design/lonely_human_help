@@ -49,62 +49,34 @@ const DIGIMON_DATA = {
   }
 };
 
-const EVOLUTION_ART = {
+const EMOJI_AVATARS = {
   agumon_line: {
-    1: {
-      name: "코로몬",
-      image: 'https://digimon.net/cimages/digimon/coromon.jpg'
-    },
-    2: {
-      name: "아구몬",
-      image: 'https://digimon.net/cimages/digimon/agumon.jpg'
-    },
-    3: {
-      name: "그레이몬",
-      image: 'https://digimon.net/cimages/digimon/greymon.jpg'
-    }
+    1: { name: '스파크', emoji: '🔥' },
+    2: { name: '플레어', emoji: '⚡️' },
+    3: { name: '인페르노', emoji: '🌋' },
+    4: { name: '메테오', emoji: '☄️' },
+    5: { name: '아스트랄', emoji: '✨' }
   },
   gabumon_line: {
-    1: {
-      name: "뿔몬",
-      image: 'https://digimon.net/cimages/digimon/tylomon.jpg'
-    },
-    2: {
-      name: "파피몬",
-      image: 'https://digimon.net/cimages/digimon/gabumon.jpg'
-    },
-    3: {
-      name: "가루몬",
-      image: 'https://digimon.net/cimages/digimon/garurumon.jpg'
-    }
+    1: { name: '프리즈', emoji: '❄️' },
+    2: { name: '글레이셔', emoji: '🧊' },
+    3: { name: '아이스 브레이크', emoji: '🌊' },
+    4: { name: '노바', emoji: '🌌' },
+    5: { name: '폴라리스', emoji: '🌠' }
   },
   gatomon_line: {
-    1: {
-      name: "야옹몬",
-      image: 'https://digimon.net/cimages/digimon/nyaromon.jpg'
-    },
-    2: {
-      name: "플롯트몬",
-      image: 'https://digimon.net/cimages/digimon/gatomon.jpg'
-    },
-    3: {
-      name: "가트몬",
-      image: 'https://digimon.net/cimages/digimon/gatomon.jpg'
-    }
+    1: { name: '루미', emoji: '🌟' },
+    2: { name: '아우라', emoji: '🌈' },
+    3: { name: '세라핀', emoji: '🕊️' },
+    4: { name: '천공', emoji: '☁️' },
+    5: { name: '아크', emoji: '✨' }
   },
   pengmon_line: {
-    1: {
-      name: "뽀롱이",
-      image: 'https://digimon.net/cimages/digimon/monmon.jpg'
-    },
-    2: {
-      name: "펭몬",
-      image: 'https://digimon.net/cimages/digimon/penguinmon.jpg'
-    },
-    3: {
-      name: "킹펭몬",
-      image: 'https://digimon.net/cimages/digimon/kingpukamon.jpg'
-    }
+    1: { name: '글리츠', emoji: '🐧' },
+    2: { name: '블리츠', emoji: '❄️' },
+    3: { name: '코어', emoji: '💠' },
+    4: { name: '서페이서', emoji: '🌬️' },
+    5: { name: '오로라', emoji: '🌈' }
   }
 };
 
@@ -112,15 +84,16 @@ function buildAvatarSvgMarkup(partnerId, stage, size = 160) {
   const partnerSpec = DIGIMON_DATA[partnerId] || DIGIMON_DATA.agumon_line;
   const stageSpec = partnerSpec.stages[stage] || partnerSpec.stages[1];
   const accent = stageSpec.color || '#38bdf8';
-  const visualStage = Math.min(3, Math.max(1, stage || 1));
-  const art = EVOLUTION_ART[partnerId]?.[visualStage] || EVOLUTION_ART.agumon_line[visualStage];
+  const visualStage = Math.min(5, Math.max(1, stage || 1));
+  const art = EMOJI_AVATARS[partnerId]?.[visualStage] || EMOJI_AVATARS.agumon_line[visualStage];
   const label = art.name;
+  const emoji = art.emoji;
 
   return `
-    <div style="position:relative;width:${size}px;height:${size}px;border-radius:28px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, ${accent}28, rgba(255,255,255,0.08)); border:2px solid ${accent}66; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.09);">
-      <div style="position:absolute;inset:0;background:radial-gradient(circle at 20% 20%, rgba(255,255,255,0.16), transparent 55%); pointer-events:none;"></div>
-      <img src="${art.image}" alt="${label}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'160\' height=\'160\'><rect width=\'160\' height=\'160\' rx=\'24\' fill=\'#0f172a\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'24\' fill=\'white\'>Digimon</text></svg>');" />
-      <div style="position:absolute;bottom:8px;right:8px;padding:4px 7px;border-radius:999px;background:${accent}cc;color:#0f172a;font-size:10px;font-weight:700;letter-spacing:0.04em;">${label}</div>
+    <div style="position:relative;width:${size}px;height:${size}px;border-radius:28px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top left, rgba(255,255,255,0.35), transparent 35%), radial-gradient(circle at bottom right, rgba(255,255,255,0.12), transparent 30%), linear-gradient(135deg, ${accent}20, rgba(15,23,42,0.95)); border:2px solid ${accent}80; box-shadow: 0 18px 40px rgba(0,0,0,0.16);">
+      <div style="position:absolute;inset:0;pointer-events:none; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.14), transparent 55%);"></div>
+      <div style="font-size:${Math.floor(size * 0.55)}px; line-height:1; text-shadow: 0 0 18px rgba(255,255,255,0.35), 0 0 30px ${accent};">${emoji}</div>
+      <div style="position:absolute;bottom:10px;left:10px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.12);backdrop-filter: blur(4px);color:#fff;font-size:0.85rem;font-weight:700;letter-spacing:0.02em;">${label}</div>
     </div>
   `;
 }
@@ -417,6 +390,51 @@ async function addCustomQuest() {
   } catch (err) { console.error('Failed to add custom quest:', err); }
 }
 
+async function resetExpGauge() {
+  if (!currentUser || !currentUser.username) {
+    alert('로그인 후에 성취감 게이지를 초기화할 수 있습니다.');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/routine/reset', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: currentUser.username })
+    });
+    const data = await res.json();
+    if (data.success) {
+      currentUser = data.user;
+      currentUser.stage = 1;
+      currentUser.exp = 0;
+      currentUser.completedQuests = [];
+      currentLevelQuests = data.levelQuests || currentLevelQuests;
+      localStorage.setItem('digimind_user', JSON.stringify(currentUser));
+      renderDigivice();
+      renderQuests(data.currentLevelKey || 1);
+      alert('1단계 초보자 단계로 되돌리고 성취감 게이지를 초기화했습니다!');
+    } else {
+      console.warn('Reset API returned failure:', data);
+      currentUser.stage = 1;
+      currentUser.exp = 0;
+      currentUser.completedQuests = [];
+      localStorage.setItem('digimind_user', JSON.stringify(currentUser));
+      renderDigivice();
+      renderQuests(1);
+      alert('서버 요청 실패로 로컬에서 1단계로 초기화했습니다.');
+    }
+  } catch (err) {
+    console.error('Failed to reset exp gauge:', err);
+    currentUser.stage = 1;
+    currentUser.exp = 0;
+    currentUser.completedQuests = [];
+    localStorage.setItem('digimind_user', JSON.stringify(currentUser));
+    renderDigivice();
+    renderQuests(1);
+    alert('네트워크 문제로 로컬에서 1단계 초보자 상태로 초기화했습니다.');
+  }
+}
+
 async function changePartnerLine(partnerId) {
   try {
     const res = await fetch('/api/routine/partner', {
@@ -568,117 +586,304 @@ async function submitComment(postId) {
   } catch (err) { console.error('Failed comment post:', err); }
 }
 
-// === PAGE 4: 2P MINIGAME ENGINES (TETRIS & BATTLE) === //
-function switchGameMode(mode) {
-  const btnTetris = document.getElementById('btn-game-tetris');
-  const btnBattle = document.getElementById('btn-game-battle');
-  const viewTetris = document.getElementById('game-mode-tetris');
-  const viewBattle = document.getElementById('game-mode-battle');
+// === PAGE 4: 2P BATTLE GAME === //
+let battleRoomId = null;
+let battleClientId = localStorage.getItem('digimind_battle_client') || null;
+let battlePlayerSlot = null;
+let battlePollingInterval = null;
+let battleRoomState = null;
+let aiBattleMode = false;
+let aiBattleState = null;
+let aiTurnTimer = null;
 
-  if (mode === 'tetris') {
-    btnTetris.classList.add('active'); btnBattle.classList.remove('active');
-    viewTetris.classList.remove('hidden'); viewBattle.classList.add('hidden');
+if (!battleClientId) {
+  battleClientId = 'b_' + Math.random().toString(36).substring(2, 10);
+  localStorage.setItem('digimind_battle_client', battleClientId);
+}
+
+function updateBattleStatus(text) {
+  const statusElem = document.getElementById('battle-room-status');
+  if (statusElem) statusElem.innerText = text;
+}
+
+function renderBattleRoom(room) {
+  battleRoomState = room;
+  const roomName = room?.id || '대기 중';
+  const player1 = room?.players?.[1];
+  const player2 = room?.players?.[2];
+  const localPlayer = battlePlayerSlot ? room?.players?.[battlePlayerSlot] : null;
+  const currentTurnLabel = room?.status === 'finished'
+    ? '대결 종료'
+    : room?.currentTurn === battlePlayerSlot
+      ? '내 차례입니다'
+      : '상대 차례입니다';
+
+  document.getElementById('p1-fighter-name').innerText = player1 ? `${player1.username}` : '대기 중';
+  document.getElementById('p2-fighter-name').innerText = player2 ? `${player2.username}` : '대기 중';
+  document.getElementById('p1-status').innerText = player1 ? `${player1.hp} HP` : '준비 중';
+  document.getElementById('p2-status').innerText = player2 ? `${player2.hp} HP` : '준비 중';
+  document.getElementById('p1-hp').style.width = `${player1?.hp ?? 100}%`;
+  document.getElementById('p2-hp').style.width = `${player2?.hp ?? 100}%`;
+
+  const logElem = document.getElementById('combat-log');
+  if (logElem) {
+    logElem.innerHTML = (room?.log || []).slice(-6).map(item => `<p>${escapeHtml(item)}</p>`).join('');
+  }
+
+  if (battlePlayerSlot) {
+    updateBattleStatus(`${roomName} · ${localPlayer ? localPlayer.username : '플레이어'} · ${currentTurnLabel}`);
   } else {
-    btnBattle.classList.add('active'); btnTetris.classList.remove('active');
-    viewBattle.classList.remove('hidden'); viewTetris.classList.add('hidden');
+    updateBattleStatus(`${roomName} · ${room?.status === 'playing' ? '대결 중' : '대기 중'}`);
   }
 }
 
-// Game 1: 2-Player Tetris Engine
-let tetrisInterval = null;
-
-function startTetrisGame() {
-  const canvas1 = document.getElementById('tetris-p1');
-  const canvas2 = document.getElementById('tetris-p2');
-  if (!canvas1 || !canvas2) return;
-
-  const ctx1 = canvas1.getContext('2d');
-  const ctx2 = canvas2.getContext('2d');
-
-  // Simple Tetris Boards (10x20)
-  let p1Board = Array(20).fill(null).map(() => Array(10).fill(0));
-  let p2Board = Array(20).fill(null).map(() => Array(10).fill(0));
-
-  let p1Pos = { x: 4, y: 0 };
-  let p2Pos = { x: 4, y: 0 };
-
-  const drawBoard = (ctx, board, pos, color) => {
-    ctx.fillStyle = '#020617';
-    ctx.fillRect(0, 0, 240, 400);
-
-    for (let r = 0; r < 20; r++) {
-      for (let c = 0; c < 10; c++) {
-        if (board[r][c]) {
-          ctx.fillStyle = board[r][c];
-          ctx.fillRect(c * 24, r * 20, 23, 19);
-        }
-      }
-    }
-    // Draw Active Falling Piece
-    ctx.fillStyle = color;
-    ctx.fillRect(pos.x * 24, pos.y * 20, 23, 19);
+function renderAIBattle() {
+  const state = aiBattleState || {
+    playerHp: 100,
+    aiHp: 100,
+    turn: 'player',
+    log: ['🤖 AI 대전이 시작되었습니다. 당신의 차례입니다.']
   };
 
-  if (tetrisInterval) clearInterval(tetrisInterval);
+  aiBattleState = state;
+  document.getElementById('p1-fighter-name').innerText = '나';
+  document.getElementById('p2-fighter-name').innerText = 'AI 디지몬';
+  document.getElementById('p1-status').innerText = `${state.playerHp} HP`;
+  document.getElementById('p2-status').innerText = `${state.aiHp} HP`;
+  document.getElementById('p1-hp').style.width = `${state.playerHp}%`;
+  document.getElementById('p2-hp').style.width = `${state.aiHp}%`;
 
-  tetrisInterval = setInterval(() => {
-    p1Pos.y = (p1Pos.y + 1) % 20;
-    p2Pos.y = (p2Pos.y + 1) % 20;
-    drawBoard(ctx1, p1Board, p1Pos, '#38bdf8');
-    drawBoard(ctx2, p2Board, p2Pos, '#fb7185');
-  }, 400);
+  const logElem = document.getElementById('combat-log');
+  if (logElem) {
+    logElem.innerHTML = state.log.slice(-6).map(item => `<p>${escapeHtml(item)}</p>`).join('');
+  }
 
-  // Key controls: P1 (WASD), P2 (Arrow Keys)
-  window.onkeydown = (e) => {
-    // P1
-    if (e.key === 'a' || e.key === 'A') p1Pos.x = Math.max(0, p1Pos.x - 1);
-    if (e.key === 'd' || e.key === 'D') p1Pos.x = Math.min(9, p1Pos.x + 1);
-    if (e.key === 's' || e.key === 'S') p1Pos.y = Math.min(19, p1Pos.y + 1);
-
-    // P2
-    if (e.key === 'ArrowLeft') p2Pos.x = Math.max(0, p2Pos.x - 1);
-    if (e.key === 'ArrowRight') p2Pos.x = Math.min(9, p2Pos.x + 1);
-    if (e.key === 'ArrowDown') p2Pos.y = Math.min(19, p2Pos.y + 1);
-  };
+  updateBattleStatus(`AI 모드 · ${state.turn === 'player' ? '내 차례입니다' : 'AI 차례입니다'}`);
 }
 
-// Game 2: 2P Digimon Pixel Battle Engine
-let battleState = { p1Hp: 100, p2Hp: 100 };
+function startAIBattle() {
+  clearTimeout(aiTurnTimer);
+  aiBattleMode = true;
+  aiBattleState = {
+    playerHp: 100,
+    aiHp: 100,
+    turn: 'player',
+    log: ['🤖 AI 대전이 시작되었습니다. 당신의 차례입니다.']
+  };
+  renderAIBattle();
+}
+
+function switchToOnlineBattle() {
+  aiBattleMode = false;
+  clearTimeout(aiTurnTimer);
+  if (battleRoomId) {
+    renderBattleRoom(battleRoomState || { id: battleRoomId, players: {}, status: 'waiting', currentTurn: 1, log: ['온라인 방 모드입니다.'] });
+  } else {
+    updateBattleStatus('온라인 방 대기 중');
+    document.getElementById('p1-fighter-name').innerText = '대기 중';
+    document.getElementById('p2-fighter-name').innerText = '대기 중';
+    document.getElementById('p1-status').innerText = '준비 중';
+    document.getElementById('p2-status').innerText = '준비 중';
+    document.getElementById('p1-hp').style.width = '100%';
+    document.getElementById('p2-hp').style.width = '100%';
+    document.getElementById('combat-log').innerHTML = '<p>온라인 방을 만들고 다른 플레이어와 싸워보세요.</p>';
+  }
+}
+
+async function createBattleRoom() {
+  try {
+    const res = await fetch('/api/battle/room', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    });
+    const data = await res.json();
+    if (data.success) {
+      battleRoomId = data.roomId;
+      document.getElementById('battle-room-code').value = battleRoomId;
+      updateBattleStatus(`방 생성됨: ${battleRoomId}`);
+      await joinBattleRoom(true);
+    }
+  } catch (err) {
+    console.error('Failed to create battle room:', err);
+  }
+}
+
+async function joinBattleRoom(skipInput) {
+  const roomId = skipInput ? battleRoomId : document.getElementById('battle-room-code').value.trim().toUpperCase();
+  if (!roomId) {
+    alert('방 코드를 먼저 입력하거나 방을 생성해주세요.');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/battle/join', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ roomId, clientId: battleClientId, username: currentUser?.nickname || '게스트' })
+    });
+    const data = await res.json();
+    if (data.success) {
+      battleRoomId = data.roomId;
+      battlePlayerSlot = data.playerSlot;
+      document.getElementById('battle-room-code').value = battleRoomId;
+      renderBattleRoom(data.room);
+      if (!battlePollingInterval) {
+        battlePollingInterval = setInterval(pollBattleRoom, 700);
+      }
+    } else {
+      alert(data.message || '방 참여에 실패했습니다.');
+    }
+  } catch (err) {
+    console.error('Failed to join battle room:', err);
+    alert('네트워크 오류로 방 참여에 실패했습니다.');
+  }
+}
+
+function leaveBattleRoom() {
+  if (aiBattleMode) {
+    aiBattleMode = false;
+    clearTimeout(aiTurnTimer);
+    renderBattleRoom({
+      id: null,
+      players: { 1: null, 2: null },
+      status: 'waiting',
+      currentTurn: 1,
+      log: ['AI 모드를 종료했습니다. 온라인 방으로 다시 갈 수 있습니다.']
+    });
+    updateBattleStatus('대기 중');
+    return;
+  }
+
+  battleRoomId = null;
+  battlePlayerSlot = null;
+  battleRoomState = null;
+  if (battlePollingInterval) {
+    clearInterval(battlePollingInterval);
+    battlePollingInterval = null;
+  }
+  renderBattleRoom({
+    id: null,
+    players: { 1: null, 2: null },
+    status: 'waiting',
+    currentTurn: 1,
+    log: ['방을 나왔습니다. 다시 들어가세요.']
+  });
+  updateBattleStatus('대기 중');
+}
+
+async function pollBattleRoom() {
+  if (!battleRoomId) return;
+  try {
+    const res = await fetch(`/api/battle/state/${battleRoomId}`);
+    const data = await res.json();
+    if (data.success) {
+      renderBattleRoom(data.room);
+    }
+  } catch (err) {
+    console.warn('Failed to poll battle room:', err);
+  }
+}
+
+function runAIAttack() {
+  if (!aiBattleMode || !aiBattleState) return;
+  if (aiBattleState.playerHp <= 0 || aiBattleState.aiHp <= 0) return;
+
+  const action = aiBattleState.aiHp < 30 ? 'special' : Math.random() > 0.4 ? 'special' : 'normal';
+  const damage = action === 'special' ? 24 : 12;
+  aiBattleState.playerHp = Math.max(0, aiBattleState.playerHp - damage);
+  aiBattleState.log.push(`🤖 AI의 ${action === 'special' ? '필살 공격' : '일반 공격'}으로 당신에게 ${damage} 데미지를 입혔습니다.`);
+  aiBattleState.turn = 'player';
+  renderAIBattle();
+
+  if (aiBattleState.playerHp <= 0) {
+    aiBattleState.log.push('💀 AI의 승리입니다!');
+    renderAIBattle();
+  }
+}
+
+async function handleBattleAttack(action) {
+  if (aiBattleMode) {
+    if (!aiBattleState || aiBattleState.turn !== 'player') {
+      alert('AI의 턴입니다. 잠시 기다리세요.');
+      return;
+    }
+    if (aiBattleState.playerHp <= 0 || aiBattleState.aiHp <= 0) {
+      return;
+    }
+
+    const damage = action === 'special' ? 24 : 12;
+    aiBattleState.aiHp = Math.max(0, aiBattleState.aiHp - damage);
+    aiBattleState.log.push(`⚔️ 당신의 ${action === 'special' ? '필살 공격' : '일반 공격'}으로 AI에게 ${damage} 데미지를 입혔습니다.`);
+    aiBattleState.turn = 'ai';
+    renderAIBattle();
+
+    if (aiBattleState.aiHp <= 0) {
+      aiBattleState.log.push('🎉 당신의 승리입니다!');
+      renderAIBattle();
+      return;
+    }
+
+    clearTimeout(aiTurnTimer);
+    aiTurnTimer = setTimeout(() => runAIAttack(), 900);
+    return;
+  }
+
+  if (!battleRoomId || !battlePlayerSlot) {
+    alert('먼저 방에 들어가세요.');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/battle/attack', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ roomId: battleRoomId, clientId: battleClientId, playerSlot: battlePlayerSlot, action })
+    });
+    const data = await res.json();
+    if (data.success) {
+      renderBattleRoom(data.room);
+    } else {
+      alert(data.message || '공격을 처리하지 못했습니다.');
+    }
+  } catch (err) {
+    console.error('Failed to attack:', err);
+  }
+}
+
+async function resetBattle() {
+  if (aiBattleMode) {
+    startAIBattle();
+    return;
+  }
+
+  if (!battleRoomId) {
+    renderBattleRoom({
+      id: null,
+      players: { 1: null, 2: null },
+      status: 'waiting',
+      currentTurn: 1,
+      log: ['방을 먼저 만든 뒤 다시 시작하세요.']
+    });
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/battle/reset', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ roomId: battleRoomId })
+    });
+    const data = await res.json();
+    if (data.success) {
+      renderBattleRoom(data.room);
+    }
+  } catch (err) {
+    console.error('Failed to reset battle:', err);
+  }
+}
 
 function initBattleGame() {
   resetBattle();
-}
-
-function resetBattle() {
-  battleState = { p1Hp: 100, p2Hp: 100 };
-  document.getElementById('p1-hp').style.width = '100%';
-  document.getElementById('p2-hp').style.width = '100%';
-  document.getElementById('combat-log').innerHTML = `<p>⚔️ 대결이 준비되었습니다! 스킬을 발사하세요.</p>`;
-}
-
-function playerAttack(player, type) {
-  if (battleState.p1Hp <= 0 || battleState.p2Hp <= 0) return;
-
-  const dmg = type === 'special' ? Math.floor(Math.random() * 20 + 20) : Math.floor(Math.random() * 10 + 10);
-  const logElem = document.getElementById('combat-log');
-
-  if (player === 1) {
-    battleState.p2Hp = Math.max(0, battleState.p2Hp - dmg);
-    document.getElementById('p2-hp').style.width = `${battleState.p2Hp}%`;
-    logElem.innerHTML = `<p>🔥 1P 전사(아구몬)가 ${type === 'special' ? '필살 불꽃발사' : '일반 공격'}로 ${dmg} 데미지를 입혔습니다!</p>` + logElem.innerHTML;
-
-    if (battleState.p2Hp <= 0) {
-      logElem.innerHTML = `<p style="color:#fbbf24; font-weight:bold;">🎉 1P 전사가 승리하였습니다!</p>` + logElem.innerHTML;
-    }
-  } else {
-    battleState.p1Hp = Math.max(0, battleState.p1Hp - dmg);
-    document.getElementById('p1-hp').style.width = `${battleState.p1Hp}%`;
-    logElem.innerHTML = `<p>❄️ 2P 전사(파피몬)가 ${type === 'special' ? '필살 푸른화염' : '일반 공격'}로 ${dmg} 데미지를 입혔습니다!</p>` + logElem.innerHTML;
-
-    if (battleState.p1Hp <= 0) {
-      logElem.innerHTML = `<p style="color:#fbbf24; font-weight:bold;">🎉 2P 전사가 승리하였습니다!</p>` + logElem.innerHTML;
-    }
-  }
 }
 
 // Tab Switching

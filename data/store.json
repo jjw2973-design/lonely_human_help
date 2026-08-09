@@ -56,9 +56,9 @@
       "username": "demo",
       "password": "123",
       "nickname": "용기있는 코로몬",
-      "partnerId": "agumon_line",
+      "partnerId": "gatomon_line",
       "stage": 5,
-      "exp": 65,
+      "exp": 0,
       "maxExp": 100,
       "completedQuests": [],
       "customQuests": [
@@ -68,6 +68,17 @@
           "exp": 15
         }
       ]
+    },
+    {
+      "username": "wjdqkrdh2",
+      "password": "1234",
+      "nickname": "코코",
+      "partnerId": "gabumon_line",
+      "stage": 4,
+      "exp": 15,
+      "maxExp": 100,
+      "completedQuests": [],
+      "customQuests": []
     }
   ]
 }
